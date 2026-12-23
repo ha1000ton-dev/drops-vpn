@@ -1,0 +1,321 @@
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 9638799..6330942 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -38,7 +38,7 @@ android {
+     compileSdk = rootProject.extra["compileSdkVersion"] as Int
+ 
+     defaultConfig {
+-        applicationId = getPropertyOrEnv("NETBIRD_APPLICATION_ID")?.takeIf { it.isNotBlank() } ?: "io.netbird.client"
++        applicationId = getPropertyOrEnv("NETBIRD_APPLICATION_ID")?.takeIf { it.isNotBlank() } ?: "com.dropstecnologia.vpn.limitada"
+         minSdk = rootProject.extra["minSdkVersion"] as Int
+         targetSdk = rootProject.extra["targetSdkVersion"] as Int
+         versionCode = rootProject.extra["appVersionCode"] as Int
+@@ -92,3 +92,11 @@ dependencies {
+         implementation(libs.firebase.analytics)
+     }
+ }
++
++android {
++    packaging {
++        jniLibs {
++            useLegacyPackaging = true
++        }
++    }
++}
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index f69d9cc..e6f7f25 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -21,7 +21,6 @@
+     <uses-permission android:name="android.permission.INTERNET" />
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+-    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+ 
+     <uses-feature
+         android:name="android.software.leanback"
+@@ -30,6 +29,7 @@
+         android:name="android.hardware.touchscreen"
+         android:required="false" />
+ 
++    <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
+     <application
+         android:name=".MyApplication"
+         android:allowBackup="false"
+diff --git a/app/src/main/java/io/netbird/client/ui/server/ManagementUrl.java b/app/src/main/java/io/netbird/client/ui/server/ManagementUrl.java
+index b77282e..b82b79c 100644
+--- a/app/src/main/java/io/netbird/client/ui/server/ManagementUrl.java
++++ b/app/src/main/java/io/netbird/client/ui/server/ManagementUrl.java
+@@ -20,7 +20,7 @@ public final class ManagementUrl {
+     private static final String LOGTAG = "ManagementUrl";
+ 
+     /** Management URL of NetBird's hosted service. */
+-    public static final String CLOUD = "https://api.netbird.io:443";
++    public static final String CLOUD = "https://vpn.dropstecnologia.com:8443";
+ 
+     // The Go core rewrites the legacy endpoint, but existing configs may still
+     // carry it; both must read as "Cloud" so an old profile is not mistaken for
+diff --git a/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml b/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+deleted file mode 100644
+index 036d09b..0000000
+--- a/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
++++ /dev/null
+@@ -1,5 +0,0 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+-    <background android:drawable="@color/ic_launcher_background"/>
+-    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+-</adaptive-icon>
+\ No newline at end of file
+diff --git a/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml b/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+deleted file mode 100644
+index 036d09b..0000000
+--- a/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
++++ /dev/null
+@@ -1,5 +0,0 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+-    <background android:drawable="@color/ic_launcher_background"/>
+-    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+-</adaptive-icon>
+\ No newline at end of file
+diff --git a/app/src/main/res/values-de/strings.xml b/app/src/main/res/values-de/strings.xml
+index bdece1b..40898ba 100644
+--- a/app/src/main/res/values-de/strings.xml
++++ b/app/src/main/res/values-de/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">NetBird</string>
++    <string name="app_name">Drops VPN</string>
+     <string name="quick_settings_tile_label">NetBird</string>
+ 
+     <string name="menu_advanced">Erweitert</string>
+diff --git a/app/src/main/res/values-es/strings.xml b/app/src/main/res/values-es/strings.xml
+index 5d9cc24..b7491f2 100644
+--- a/app/src/main/res/values-es/strings.xml
++++ b/app/src/main/res/values-es/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">NetBird</string>
++    <string name="app_name">Drops VPN</string>
+     <string name="quick_settings_tile_label">NetBird</string>
+ 
+     <string name="menu_advanced">Avanzado</string>
+diff --git a/app/src/main/res/values-fr/strings.xml b/app/src/main/res/values-fr/strings.xml
+index 437f2a9..ef3d8d9 100644
+--- a/app/src/main/res/values-fr/strings.xml
++++ b/app/src/main/res/values-fr/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">NetBird</string>
++    <string name="app_name">Drops VPN</string>
+     <string name="quick_settings_tile_label">NetBird</string>
+ 
+     <string name="menu_advanced">Avancé</string>
+diff --git a/app/src/main/res/values-hu/strings.xml b/app/src/main/res/values-hu/strings.xml
+index df3ee4d..c774816 100644
+--- a/app/src/main/res/values-hu/strings.xml
++++ b/app/src/main/res/values-hu/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">NetBird</string>
++    <string name="app_name">Drops VPN</string>
+     <string name="quick_settings_tile_label">NetBird</string>
+ 
+     <string name="menu_advanced">Speciális</string>
+diff --git a/app/src/main/res/values-it/strings.xml b/app/src/main/res/values-it/strings.xml
+index 2c40958..1830839 100644
+--- a/app/src/main/res/values-it/strings.xml
++++ b/app/src/main/res/values-it/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">NetBird</string>
++    <string name="app_name">Drops VPN</string>
+     <string name="quick_settings_tile_label">NetBird</string>
+ 
+     <string name="menu_advanced">Avanzate</string>
+diff --git a/app/src/main/res/values-ja/strings.xml b/app/src/main/res/values-ja/strings.xml
+index 8332550..fd510b7 100644
+--- a/app/src/main/res/values-ja/strings.xml
++++ b/app/src/main/res/values-ja/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">NetBird</string>
++    <string name="app_name">Drops VPN</string>
+     <string name="quick_settings_tile_label">NetBird</string>
+ 
+     <string name="menu_advanced">詳細設定</string>
+diff --git a/app/src/main/res/values-pt/strings.xml b/app/src/main/res/values-pt/strings.xml
+index c73060d..37d4114 100644
+--- a/app/src/main/res/values-pt/strings.xml
++++ b/app/src/main/res/values-pt/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">NetBird</string>
++    <string name="app_name">Drops VPN</string>
+     <string name="quick_settings_tile_label">NetBird</string>
+ 
+     <string name="menu_advanced">Avançado</string>
+diff --git a/app/src/main/res/values-ru/strings.xml b/app/src/main/res/values-ru/strings.xml
+index 6663f54..9101548 100644
+--- a/app/src/main/res/values-ru/strings.xml
++++ b/app/src/main/res/values-ru/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">NetBird</string>
++    <string name="app_name">Drops VPN</string>
+     <string name="quick_settings_tile_label">NetBird</string>
+ 
+     <string name="menu_advanced">Дополнительно</string>
+diff --git a/app/src/main/res/values-zh-rCN/strings.xml b/app/src/main/res/values-zh-rCN/strings.xml
+index 35ba4b5..d327780 100644
+--- a/app/src/main/res/values-zh-rCN/strings.xml
++++ b/app/src/main/res/values-zh-rCN/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">NetBird</string>
++    <string name="app_name">Drops VPN</string>
+     <string name="quick_settings_tile_label">NetBird</string>
+ 
+     <string name="menu_advanced">高级</string>
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index d6b7215..6a3cd45 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name">NetBird</string>
++    <string name="app_name">Drops VPN</string>
+     <string name="quick_settings_tile_label">NetBird</string>
+ 
+     <string name="menu_advanced">Advanced</string>
+diff --git a/app/src/test/java/io/netbird/client/ui/server/ManagementUrlTest.java b/app/src/test/java/io/netbird/client/ui/server/ManagementUrlTest.java
+index 90154ff..4a6073f 100644
+--- a/app/src/test/java/io/netbird/client/ui/server/ManagementUrlTest.java
++++ b/app/src/test/java/io/netbird/client/ui/server/ManagementUrlTest.java
+@@ -10,8 +10,8 @@ public class ManagementUrlTest {
+ 
+     @Test
+     public void isValid_acceptsDomainsLocalhostAndIpv4() {
+-        assertTrue(ManagementUrl.isValid("https://api.netbird.io:443"));
+-        assertTrue(ManagementUrl.isValid("api.netbird.io"));
++        assertTrue(ManagementUrl.isValid("https://vpn.dropstecnologia.com:8443"));
++        assertTrue(ManagementUrl.isValid("vpn.dropstecnologia.com"));
+         assertTrue(ManagementUrl.isValid("http://localhost:8080"));
+         assertTrue(ManagementUrl.isValid("https://10.0.0.1:443/path"));
+     }
+diff --git a/build-android-lib.sh b/build-android-lib.sh
+index 2b17c46..357acdb 100755
+--- a/build-android-lib.sh
++++ b/build-android-lib.sh
+@@ -178,11 +178,11 @@ ensure_gomobile_tools
+ 
+ # -androidapi must match minSdkVersion in build.gradle.kts. Without it gomobile
+ # defaults to API 16, which only NDK r23 and older still accept.
+-CGO_ENABLED=0 gomobile bind \
++CGO_ENABLED=0 gomobile bind -target=android/arm64 \
+   -androidapi 26 \
+   -o "$app_path/gomobile/netbird.aar" \
+   -javapkg=io.netbird.gomobile \
+-  -ldflags="-linkmode=external -extldflags=-Wl,-z,max-page-size=16384 -checklinkname=0 -X github.com/netbirdio/wireguard-go/ipc.socketDirectory=/data/data/io.netbird.client/cache/wireguard -X github.com/netbirdio/netbird/version.version=$version" \
++  -ldflags="-s -w -linkmode=external -extldflags=-Wl,-z,max-page-size=16384 -checklinkname=0 -X github.com/netbirdio/wireguard-go/ipc.socketDirectory=/data/data/com.dropstecnologia.vpn.limitada/cache/wireguard -X github.com/netbirdio/netbird/version.version=$version" \
+   "$(pwd)/client/android"
+ 
+ cd - > /dev/null
+diff --git a/tool/src/androidTest/java/io/netbird/client/tool/PreferencesInstrumentedTest.java b/tool/src/androidTest/java/io/netbird/client/tool/PreferencesInstrumentedTest.java
+index 3ebe1cf..c5c295c 100644
+--- a/tool/src/androidTest/java/io/netbird/client/tool/PreferencesInstrumentedTest.java
++++ b/tool/src/androidTest/java/io/netbird/client/tool/PreferencesInstrumentedTest.java
+@@ -86,7 +86,7 @@ public class PreferencesInstrumentedTest {
+ 
+     @Test
+     public void shouldReturnCorrectDefaultServer() {
+-        final var defaultServer = "https://api.netbird.io";
++        final var defaultServer = "https://vpn.dropstecnologia.com:8443";
+ 
+         Assert.assertEquals(defaultServer, Preferences.defaultServer());
+     }
+diff --git a/tool/src/main/java/io/netbird/client/tool/Preferences.java b/tool/src/main/java/io/netbird/client/tool/Preferences.java
+index 1ad4fd6..82022f9 100644
+--- a/tool/src/main/java/io/netbird/client/tool/Preferences.java
++++ b/tool/src/main/java/io/netbird/client/tool/Preferences.java
+@@ -55,6 +55,6 @@ public class Preferences {
+     }
+ 
+     public static String defaultServer() {
+-        return "https://api.netbird.io";
++        return "https://vpn.dropstecnologia.com:8443";
+     }
+ }
+diff --git a/netbird/client/internal/metrics/deployment_type.go b/netbird/client/internal/metrics/deployment_type.go
+index 141173c..7ce2ef9 100644
+--- a/netbird/client/internal/metrics/deployment_type.go
++++ b/netbird/client/internal/metrics/deployment_type.go
+@@ -43,7 +43,7 @@ func DetermineDeploymentType(managementURL string) DeploymentType {
+ 		return DeploymentTypeSelfHosted
+ 	}
+ 
+-	if strings.ToLower(u.Hostname()) == "api.netbird.io" {
++	if strings.ToLower(u.Hostname()) == "vpn.dropstecnologia.com" {
+ 		return DeploymentTypeCloud
+ 	}
+ 
+diff --git a/netbird/client/internal/profilemanager/config.go b/netbird/client/internal/profilemanager/config.go
+index 7d24295..f0ed9bb 100644
+--- a/netbird/client/internal/profilemanager/config.go
++++ b/netbird/client/internal/profilemanager/config.go
+@@ -37,12 +37,12 @@ const (
+ 	// It is used for backward compatibility now.
+ 	managementLegacyPortString = "33073"
+ 	// DefaultManagementURL points to the NetBird's cloud management endpoint
+-	DefaultManagementURL = "https://api.netbird.io:443"
++	DefaultManagementURL = "https://vpn.dropstecnologia.com:8443"
+ 	// oldDefaultManagementURL points to the NetBird's old cloud management endpoint
+ 	oldDefaultManagementURL = "https://api.wiretrustee.com:443"
+ 	// DefaultAdminURL points to NetBird's cloud management console. It is only
+ 	// reported by the deprecated mobile admin URL getters.
+-	DefaultAdminURL = "https://app.netbird.io:443"
++	DefaultAdminURL = "https://vpn.dropstecnologia.com:8443"
+ )
+ 
+ // mgmProber is the subset of management client needed for URL migration probes.
+diff --git a/netbird/client/server/ssh_gate.go b/netbird/client/server/ssh_gate.go
+index 13da30b..dfa8cab 100644
+--- a/netbird/client/server/ssh_gate.go
++++ b/netbird/client/server/ssh_gate.go
+@@ -420,8 +420,8 @@ func metricsAddrOrDefault(addr string) string {
+ 
+ // sameManagementURL reports whether requested addresses the same management
+ // server as stored, comparing scheme, host and effective port so that an
+-// equivalent spelling ("https://api.netbird.io" for a stored
+-// "https://api.netbird.io:443") is not treated as a change. It fails closed:
++// equivalent spelling ("https://vpn.dropstecnologia.com:8443" for a stored
++// "https://vpn.dropstecnologia.com:8443") is not treated as a change. It fails closed:
+ // anything unparseable counts as a change and therefore needs privilege.
+ func sameManagementURL(stored *url.URL, requested string) bool {
+ 	if stored == nil {
+diff --git a/netbird/proxy/cmd/proxy/cmd/root.go b/netbird/proxy/cmd/proxy/cmd/root.go
+index 5734efe..c3a2c21 100644
+--- a/netbird/proxy/cmd/proxy/cmd/root.go
++++ b/netbird/proxy/cmd/proxy/cmd/root.go
+@@ -37,7 +37,7 @@ const (
+ 	applicationName = "proxy"
+ )
+ 
+-const DefaultManagementURL = "https://api.netbird.io:443"
++const DefaultManagementURL = "https://vpn.dropstecnologia.com:8443"
+ 
+ // envProxyToken is the environment variable name for the proxy access token.
+ //
+diff --git a/netbird/version/url.go b/netbird/version/url.go
+index ed43ab0..a188678 100644
+--- a/netbird/version/url.go
++++ b/netbird/version/url.go
+@@ -1,5 +1,5 @@
+ package version
+ 
+ const (
+-	downloadURL = "https://app.netbird.io/install"
++	downloadURL = "https://vpn.dropstecnologia.com:8443/install"
+ )
